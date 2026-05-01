@@ -24,6 +24,7 @@ import java.util.List;
 @AllArgsConstructor
 public class StandardSubmit implements Serializable {
 
+    private static final long serialVersionUID = -880401031772380355L;
     /**
      * 针对当前短信的唯一标识，雪花算法
      */
