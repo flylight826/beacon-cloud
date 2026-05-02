@@ -21,6 +21,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class StandardReport implements Serializable {
 
+    private static final long serialVersionUID = 2015266590732301100L;
+
     /**
      * 为了在网关运营商的二次回调中可以方便查询客户的状态报告的推送信息
      */

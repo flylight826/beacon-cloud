@@ -3,12 +3,10 @@ package com.mashibing.strategy.filter.impl;
 import com.mashibing.common.enums.ExceptionEnums;
 import com.mashibing.common.exception.StrategyException;
 import com.mashibing.common.model.StandardSubmit;
-import com.mashibing.strategy.client.BeaconCacheClient;
 import com.mashibing.strategy.filter.StrategyFilter;
 import com.mashibing.strategy.util.ErrorSendMsgUtil;
 import com.mashibing.strategy.util.HutoolDFAUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,12 +21,6 @@ import java.util.List;
 @Service(value = "hutoolDFADirtyWord")
 @Slf4j
 public class DirtyWordHutoolDFAStrategyFilter implements StrategyFilter {
-
-    @Autowired
-    private RabbitTemplate rabbitTemplate;
-
-    @Autowired
-    private BeaconCacheClient cacheClient;
 
     @Autowired
     private ErrorSendMsgUtil sendMsgUtil;
@@ -58,8 +50,6 @@ public class DirtyWordHutoolDFAStrategyFilter implements StrategyFilter {
 
         log.info("【策略模块-敏感词校验】   校验通过，没有敏感词信息");
     }
-
-
 
 
 }
