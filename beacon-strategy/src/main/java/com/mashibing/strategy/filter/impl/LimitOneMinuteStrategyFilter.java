@@ -17,6 +17,7 @@ import java.time.ZoneOffset;
 
 /**
  * 1分钟发送1条的限流规则
+ *
  * @author zjw
  * @description
  */
@@ -37,7 +38,7 @@ public class LimitOneMinuteStrategyFilter implements StrategyFilter {
 
     @Override
     public void strategy(StandardSubmit submit) {
-        if(submit.getState() != SmsConstant.CODE_TYPE){
+        if (submit.getState() != SmsConstant.CODE_TYPE) {
             return;
         }
         log.info("【策略模块-一分钟限流策略】  开始校验ing………………");
@@ -55,7 +56,7 @@ public class LimitOneMinuteStrategyFilter implements StrategyFilter {
         Boolean addOk = cacheClient.zadd(key, sendTimeMilli, sendTimeMilli);
 
         //5、如果查询失败，直接告辞，有并发情况，60s不能发送两条，直接告辞
-        if(!addOk){
+        if (!addOk) {
             log.info("【策略模块-一分钟限流策略】  插入失败！ 满足一分钟限流规则，无法发送！");
             submit.setErrorMsg(ExceptionEnums.ONE_MINUTE_LIMIT + ",mobile = " + mobile);
             sendMsgUtil.sendWriteLog(submit);
@@ -68,10 +69,10 @@ public class LimitOneMinuteStrategyFilter implements StrategyFilter {
         int count = cacheClient.zRangeByScoreCount(key, Double.parseDouble(start + ""), Double.parseDouble(sendTimeMilli + ""));
 
         //7、如果大于等于2条短信信息，达到了60s一条的短信限流规则，直接告辞。
-        if(count > 1){
+        if (count > 1) {
             // 一分钟之前，发送过短信，限流规则生效
             log.info("【策略模块-一分钟限流策略】  插入失败！ 满足一分钟限流规则，无法发送！");
-            cacheClient.zRemove(key,sendTimeMilli + "");
+            cacheClient.zRemove(key, sendTimeMilli + "");
             submit.setErrorMsg(ExceptionEnums.ONE_MINUTE_LIMIT + ",mobile = " + mobile);
             sendMsgUtil.sendWriteLog(submit);
             sendMsgUtil.sendPushReport(submit);

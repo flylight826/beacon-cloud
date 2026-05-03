@@ -24,6 +24,7 @@ public class RabbitTemplateConfig {
 
         //2、设置connectionFactory
         rabbitTemplate.setConnectionFactory(connectionFactory);
+        rabbitTemplate.setMandatory(true);   // 开启 return 机制
 
         //3、配置confirm机制
         rabbitTemplate.setConfirmCallback(new RabbitTemplate.ConfirmCallback(){
