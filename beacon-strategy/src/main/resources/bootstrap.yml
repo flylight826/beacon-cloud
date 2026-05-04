@@ -14,6 +14,6 @@ spring:
       config:
         server-addr: 192.168.255.128:8848
         file-extension: yml
-        # beacon-api-dev.yml
+        # beacon-strategy-dev.yml
 
 
