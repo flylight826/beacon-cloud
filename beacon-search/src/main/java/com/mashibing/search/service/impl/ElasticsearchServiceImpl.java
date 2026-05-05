@@ -60,7 +60,6 @@ public class ElasticsearchServiceImpl implements SearchService {
     public void index(String index, String id, String json) throws IOException {
         //1、构建插入数据的Request
         IndexRequest request = new IndexRequest();
-
         //2、给request对象封装索引信息，文档id，以及文档内容
         request.index(index);
         request.id(id);

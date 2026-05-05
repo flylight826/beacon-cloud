@@ -19,11 +19,11 @@ public class SearchServiceTest {
 
     @org.junit.Test
     public void index() throws IOException {
-        searchService.index("sms_submit_log_2026","3","{\"clientId\": 3}");
+        searchService.index("sms_submit_log_2026","4","{\"clientId\": 4}");
     }
 
     @Test
     public void exists() throws IOException {
-        System.out.println(searchService.exists("sms_submit_log_2026", "2349236478326478236478"));
+        System.out.println(searchService.exists("sms_submit_log_2026", "460466115005382656"));
     }
 }

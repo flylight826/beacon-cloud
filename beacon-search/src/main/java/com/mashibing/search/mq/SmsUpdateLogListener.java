@@ -28,7 +28,7 @@ public class SmsUpdateLogListener {
     @Autowired
     private SearchService searchService;
 
-    /*@RabbitListener(queues = {RabbitMQConstants.SMS_GATEWAY_DEAD_QUEUE})
+    @RabbitListener(queues = {RabbitMQConstants.SMS_GATEWAY_DEAD_QUEUE})
     public void consume(StandardReport report, Channel channel, Message message) throws IOException {
         log.info("【搜素模块-修改日志】 接收到修改日志的消息 report = {}", report);
         // 将report对象存储ThreadLocal中，方便在搜索模块中获取
@@ -38,7 +38,7 @@ public class SmsUpdateLogListener {
         doc.put("reportState",report.getReportState());
         searchService.update(SearchUtils.INDEX + SearchUtils.getYear(),report.getSequenceId().toString(),doc);
 
-        // ack
+        // 手动ack
         channel.basicAck(message.getMessageProperties().getDeliveryTag(),false);
-    }*/
+    }
 }
