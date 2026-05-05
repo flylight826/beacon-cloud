@@ -35,7 +35,7 @@ public interface RabbitMQConstants {
 
 
     /**
-     * 短信网关模块涉及到的私信队列需要的信息
+     * 短信网关模块涉及到的死信队列需要的信息
      */
     String SMS_GATEWAY_NORMAL_EXCHANGE = "sms_gateway_normal_exchange";
     String SMS_GATEWAY_NORMAL_QUEUE = "sms_gateway_normal_queue";
