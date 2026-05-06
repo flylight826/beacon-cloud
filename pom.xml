@@ -26,6 +26,7 @@
         <module>beacon-smsgateway</module>
         <module>beacon-monitor</module>
         <module>beacon-webmaster</module>
+        <module>beacon-webmaster</module>
     </modules>
 
     <properties>
