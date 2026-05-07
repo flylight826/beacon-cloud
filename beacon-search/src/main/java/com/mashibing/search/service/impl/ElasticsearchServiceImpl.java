@@ -206,9 +206,12 @@ public class ElasticsearchServiceImpl implements SearchService {
         List<Map> rows = new ArrayList<>();
         for (SearchHit hit : resp.getHits().getHits()) {
             Map<String, Object> row = hit.getSourceAsMap();
-            List sendTime = (List) row.get("sendTime");
+/*            List sendTime = (List) row.get("sendTime");
             String sendTimeStr = listToDateString(sendTime);
-            row.put("sendTimeStr",sendTimeStr);
+            row.put("sendTimeStr",sendTimeStr);*/
+            String sendTime = (String) row.get("sendTime");
+            row.put("sendTimeStr",sendTime);
+            //row.put("sendTimeStr",sendTime.substring(0,sendTime.lastIndexOf(".")));
             row.put("corpname",row.get("sign"));
             // 高亮结果的处理
             HighlightField highlightField = hit.getHighlightFields().get("text");

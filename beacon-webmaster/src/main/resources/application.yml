@@ -6,22 +6,22 @@ spring:
     username: root
     password: 123456
     type: com.alibaba.druid.pool.DruidDataSource
-## 服务名称
-#  application:
-#    name: beacon-webmaster
-#  # 多环境
-#  profiles:
-#    active: dev
-#  # nacos注册中心地址
-#  cloud:
-#    nacos:
-#      discovery:
-#        server-addr: 192.168.255.128:8848
-#      # nacos配置中心地址:
-#      config:
-#        server-addr: 192.168.255.128:8848
-#        file-extension: yml
-#        # beacon-webmaster-dev.yml
+# 服务名称
+  application:
+    name: beacon-webmaster
+  # 多环境
+  profiles:
+    active: dev
+  # nacos注册中心地址
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.255.128:8848
+      # nacos配置中心地址:
+      config:
+        server-addr: 192.168.255.128:8848
+        file-extension: yml
+        # beacon-webmaster-dev.yml
 
 # MyBatis
 mybatis:
