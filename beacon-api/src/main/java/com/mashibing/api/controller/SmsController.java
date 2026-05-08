@@ -71,6 +71,7 @@ public class SmsController {
      */
     @PostMapping(value = "/single_send",produces = "application/json;charset=utf-8")
     public ResultVO singleSend(@RequestBody @Validated SingleSendForm singleSendForm, BindingResult bindingResult, HttpServletRequest req){
+        System.out.println("start:" + System.currentTimeMillis());
         //1. 校验参数
         if (bindingResult.hasErrors()){
             String msg = bindingResult.getFieldError().getDefaultMessage();
@@ -100,6 +101,7 @@ public class SmsController {
         rabbitTemplate.convertAndSend(RabbitMQConstants.SMS_PRE_SEND,submit,new CorrelationData(submit.getSequenceId().toString()));
 
         // =====================没有问题，返回接收成功===============================
+        System.out.println("end:" + System.currentTimeMillis());
         return R.ok();
     }
 
